@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- EDIT POPUP -->
+  <div id="edit-popup" class="popup-bg">
+    <div class="popup-box">
+      <h3>✏️ Edit Task</h3>
+      <label>Task Name</label>
+      <input type="text" id="edit-task-input" placeholder="Edit your task..."/>
+      <label>Priority</label>
+      <select id="edit-priority">
+        <option value="low">🟢 Low</option>
+        <option value="medium">🟡 Medium</option>
+        <option value="high">🔴 High</option>
+      </select>
+      <label>Due Date</label>
+      <input type="date" id="edit-due-date"/>
+      <button id="save-edit-btn">Save Changes</button>
+      <button id="cancel-edit-btn" class="cancel-btn">Cancel</button>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <h1>📝 To-Do List</h1>
+      <span id="header-date"></span>
+    </div>
+    <button id="theme-btn">🌙 Dark Mode</button>
+  </div>
+
+  <div class="container">
+
+    <!-- PROGRESS -->
+    <div class="card">
+      <div class="progress-info">
+        <span>Progress</span>
+        <span id="progress-text">0 of 0 completed</span>
+      </div>
+      <div class="progress-bar">
+        <div id="progress-fill"></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <span id="total-count">0</span>
+          <p>Total</p>
+        </div>
+        <div class="stat-box pending-box">
+          <span id="pending-count">0</span>
+          <p>Pending</p>
+        </div>
+        <div class="stat-box done-box">
+          <span id="done-count">0</span>
+          <p>Done</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FR-1: ADD TASK -->
+    <div class="card">
+      <h3>Add New Task</h3>
+      <p id="form-msg" class="form-msg"></p>
+      <label>Task Description</label>
+      <input type="text" id="task-input" placeholder="e.g. Buy groceries, Study JS..."/>
+      <div class="add-row">
+        <div class="field-group">
+          <label>Priority</label>
+          <select id="priority-input">
+            <option value="low">🟢 Low</option>
+            <option value="medium">🟡 Medium</option>
+            <option value="high">🔴 High</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Due Date</label>
+          <input type="date" id="due-date-input"/>
+        </div>
+      </div>
+      <button id="add-btn">+ Add Task</button>
+    </div>
+
+    <!-- FR-5: FILTER + SEARCH -->
+    <div class="card">
+      <input type="text" id="search-input" placeholder="🔍 Search tasks..."/>
+      <div class="tab-row">
+        <button class="tab active" id="tab-all">All</button>
+        <button class="tab" id="tab-pending">Pending</button>
+        <button class="tab" id="tab-completed">Completed</button>
+      </div>
+      <div class="sort-row">
+        <label>Sort by:</label>
+        <select id="sort-input">
+          <option value="newest">Newest First</option>
+          <option value="oldest">Oldest First</option>
+          <option value="priority">Priority</option>
+          <option value="duedate">Due Date</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- FR-2: TASK LIST -->
+    <div class="card">
+      <div class="card-top">
+        <h3>Tasks</h3>
+        <span id="task-count">0 tasks</span>
+      </div>
+      <ul id="task-list"></ul>
+      <p id="empty-msg" class="empty hidden">No tasks found.</p>
+    </div>
+
+  </div>
+
+  <!-- Toast -->
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
